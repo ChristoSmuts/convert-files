@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Cursor local state
+.cursor/
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

@@ -1,43 +1,67 @@
-# Astro Starter Kit: Minimal
+# Convert Files
 
-```sh
-bun create astro@latest -- --template minimal
+Local-first browser app that converts PDF, Word, Excel, PowerPoint, images, and more into **AI-readable** formats — Markdown, CSV, plain text, and JSON. Files never leave your device.
+
+Built with [Astro](https://astro.build), [Bun](https://bun.sh), and client-side libraries (`docmarrow`, `tesseract.js`).
+
+## Privacy
+
+- All conversion runs **in your browser** — most formats in Web Workers; PDF uses the main thread (PDF.js requirement)
+- No uploads, no cloud, no database
+- Optional settings stored in `localStorage` only
+
+## Supported formats
+
+| Input | Output options |
+|-------|----------------|
+| PDF, DOCX, PPTX, HTML | Markdown, text, JSON, CSV (tables) |
+| XLSX, XLS, CSV, TSV | CSV, Markdown tables |
+| PNG, JPG, WEBP | Markdown / text (OCR) |
+| TXT, MD, RST, JSON | Passthrough / normalized |
+
+Scanned PDFs and images use **Tesseract OCR** when text extraction is insufficient.
+
+## Large files (25 MB+)
+
+- **25–100 MB:** Warning shown; processing uses batched strategies where possible
+- **100 MB+:** Confirmation required; one heavy job at a time
+- **500 MB+:** Blocked (browser memory limits)
+- **Split for AI:** Large outputs split into semantic chunks with `manifest.json` in a ZIP
+
+## Commands
+
+```bash
+bun install
+bun run dev      # http://localhost:4321
+bun run build
+bun run preview
+bun test           # unit tests
+bun run test:e2e   # Playwright UI tests (build + preview server)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project structure
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+  components/     React UI island
+  lib/            Detection, chunking, converters
+  workers/        Off-main-thread conversion
+public/
+  pdf.worker.min.mjs   Copied on postinstall
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## SQLite / persistence
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Not required for v1. Future options:
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `localStorage` — user preferences (already used)
+- `IndexedDB` — conversion history (phase 2)
+- Server + SQLite — only if you add a backend later
 
-## 🧞 Commands
+## Design skills
 
-All commands are run from the root of the project, from a terminal:
+UI development follows project skills from [Taste Skill](https://www.tasteskill.dev/), [ui-ux-pro-max](https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max), and Anthropic `frontend-design`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+## License
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT
