@@ -6,7 +6,7 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fix
 
 test.describe("Convert Files UI", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    await page.goto("./");
     await expect(page.getByTestId("app-shell")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Convert Files" })).toBeVisible();
   });

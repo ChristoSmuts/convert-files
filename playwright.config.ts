@@ -9,12 +9,13 @@ export default defineConfig({
   reporter: "list",
   timeout: 120_000,
   use: {
-    baseURL: "http://localhost:4321",
+    // Astro `base` config means the site is served under /convert-files/.
+    baseURL: "http://localhost:4321/convert-files/",
     trace: "on-first-retry",
   },
   webServer: {
     command: "bun run preview",
-    url: "http://localhost:4321",
+    url: "http://localhost:4321/convert-files/",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

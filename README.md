@@ -206,6 +206,12 @@ public/
 
 Design skills used during UI work live in `.agents/skills/` — see [SKILLS.md](./SKILLS.md).
 
+**Deployment:** pushes to `master` build and publish to GitHub Pages via
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml). The site is a project page,
+so `astro.config.mjs` sets `base: "/convert-files"` — local `bun run preview` and the
+Playwright tests therefore serve at `http://localhost:4321/convert-files/`. Enable it once
+under **Settings → Pages → Source: GitHub Actions**.
+
 </details>
 
 ---

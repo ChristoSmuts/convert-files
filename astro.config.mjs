@@ -9,6 +9,9 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
+  // GitHub Pages project site: https://christosmuts.github.io/convert-files/
+  site: "https://christosmuts.github.io",
+  base: "/convert-files",
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
